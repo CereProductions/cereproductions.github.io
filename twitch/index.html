@@ -16,13 +16,11 @@ if (!ANDROID && !IPHONE && !Q.has('prueba') && !Q.has('mira')) location.replace(
 var VIAS = ANDROID ? {
   1: 'intent://stream/' + CANAL + '#Intent;scheme=twitch;package=tv.twitch.android.app;S.browser_fallback_url=' + encodeURIComponent(WEB) + ';end',
   2: 'twitch://stream/' + CANAL,
-  3: 'intent://www.twitch.tv/' + CANAL + '#Intent;scheme=https;package=tv.twitch.android.app;S.browser_fallback_url=' + encodeURIComponent(WEB) + ';end',
-  4: WEB
+  3: 'intent://www.twitch.tv/' + CANAL + '#Intent;scheme=https;package=tv.twitch.android.app;S.browser_fallback_url=' + encodeURIComponent(WEB) + ';end'
 } : {
   1: 'twitch://stream/' + CANAL,
-  2: 'instagram://extbrowser/?url=' + encodeURIComponent(WEB),
-  3: 'x-safari-' + WEB,
-  4: WEB
+  2: WEB,
+  3: 'instagram://extbrowser/?url=' + encodeURIComponent(WEB)
 };
 </script>
 <style>
@@ -57,7 +55,7 @@ $('web').href = WEB; $('abre').href = VIAS[Q.get('via')] || VIAS[1];
 document.addEventListener('visibilitychange', function () { if (document.hidden) fuera = true; });
 /* si a los dos segundos y medio sigue aquí, es que la aplicación no se ha abierto: se le dice cómo, sin llevárselo a ningún sitio */
 $('abre').addEventListener('click', function () { fuera = false; setTimeout(function () { if (!fuera && !document.hidden) document.body.className = 'duda'; }, 2500); });
-if (Q.has('prueba')) { document.body.className = 'prueba'; Object.keys(VIAS).forEach(function (k) { var a = document.createElement('a'); a.href = VIAS[k]; a.textContent = k; $('pruebas').appendChild(a); }); }
+if (Q.has('prueba')) { document.body.className = 'prueba'; $('pruebas').innerHTML = '<p>Toca el 1. Si no se abre la app de Twitch, vuelve aquí y toca el 2. Si tampoco, el 3.</p>'; Object.keys(VIAS).forEach(function (k) { var a = document.createElement('a'); a.href = VIAS[k]; a.textContent = k; $('pruebas').appendChild(a); }); }
 </script>
 </body>
 </html>
